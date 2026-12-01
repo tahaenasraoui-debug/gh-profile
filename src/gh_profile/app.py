@@ -47,7 +47,7 @@ class GitHubProfileApp(App[None]):
     }
 
     #readme-pane {
-        width: 70%;
+        width: 1fr;
         height: 100%;
         border: round #30363d;
         padding: 1 2;

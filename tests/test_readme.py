@@ -195,3 +195,15 @@ def test_linked_html_img_badge_wrapped_in_strong_without_alt() -> None:
     assert segments[0].content == [
         Badge(label="Build: passing", color="#4c1", url="https://ci.example.com")
     ]
+
+
+def test_headerless_two_column_bold_key_table_avoids_double_asterisks() -> None:
+    raw = (
+        "<table><tr>"
+        "<td><b>Languages</b></td>"
+        "<td><code>Python</code> · <code>Data &amp;amp; Algos</code></td>"
+        "</tr></table>"
+    )
+    segments = preprocess_readme(raw)
+    assert len(segments) == 1
+    assert segments[0].content == "- **Languages:** `Python` · `Data & Algos`"
