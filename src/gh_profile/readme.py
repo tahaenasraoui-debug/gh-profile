@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import re
 import uuid
 from dataclasses import dataclass
@@ -273,7 +274,8 @@ def _convert_table(table: Tag) -> str:
         if col_count == 2:
             for k, v in normalized:
                 if k and v:
-                    md_lines.append(f"- **{k}:** {v}")
+                    label = k[2:-2] if k.startswith("**") and k.endswith("**") and len(k) > 4 else k
+                    md_lines.append(f"- **{label}:** {v}")
                 elif k or v:
                     md_lines.append(f"- {k or v}")
         else:
@@ -362,7 +364,7 @@ def preprocess_readme(raw_markdown: str) -> list[ReadmeSegment]:
             tag.replace_with(f"*{text}*")
 
     for code in soup.find_all("code"):
-        text = code.get_text(strip=True)
+        text = html.unescape(code.get_text(strip=True))
         if text and "\n" not in text:
             code.replace_with(f"`{text}`")
 
